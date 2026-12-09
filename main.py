@@ -3,6 +3,13 @@
 Writes the scene-locked animation formula for "Milo the Orange Cat
 and the Rain Lantern" to /output/entry.txt (one UTF-8 text, 983 chars).
 Deterministic: no input, no network, no randomness.
+
+Why the protocol locks instead of describing: a text-only character
+line drifts from scene to scene, so the entry pins one reference
+still (seed 4471, weight 1.0) and forces every later still to use it;
+sound is mixed once and reused five times for the same reason. The
+gate at the end rejects any scene whose frozen frame no longer
+matches the reference still.
 """
 
 ENTRY = (
